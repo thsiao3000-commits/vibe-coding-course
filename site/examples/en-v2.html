@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What's for dinner (version 2)</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font:17px/1.5 system-ui,"PingFang TC","Microsoft JhengHei",sans-serif;background:#fff8e1;color:#2b1a12;padding:20px 18px 28px;text-align:center}
+h1{font-size:22px;margin:4px 0 14px}#dish{display:grid;place-items:center;min-height:128px;background:#fff;border:3px solid #2b1a12;border-radius:18px;font-size:clamp(30px,11vw,46px);font-weight:800;line-height:1.2;padding:10px;overflow-wrap:anywhere}
+button{font:inherit;cursor:pointer}#draw{width:100%;margin-top:14px;padding:14px;border:0;border-radius:14px;background:#c7281c;color:#fff;font-size:20px;font-weight:700}#draw:disabled{background:#b9aca3;cursor:not-allowed}
+form{display:flex;gap:8px;margin:20px 0 10px}input{flex:1;min-width:0;font:inherit;padding:10px 12px;border:2px solid #2b1a12;border-radius:12px;background:#fff;color:inherit}form button{padding:10px 16px;border:0;border-radius:12px;background:#2b1a12;color:#fff}
+ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}li{display:flex;align-items:center;background:#ffe08a;border-radius:99px;padding-left:14px}li button{border:0;background:none;color:#8a1a10;padding:8px 13px 8px 9px;font-size:15px}
+#reset{margin-top:16px;border:0;background:none;text-decoration:underline;color:inherit;padding:10px}button:focus-visible,input:focus-visible{outline:3px solid #1769aa;outline-offset:2px}
+</style>
+</head>
+<body>
+<h1>What's for dinner?</h1>
+<div id="dish" aria-live="polite">Press the button below</div>
+<button id="draw">Pick one</button>
+<form id="add"><input id="name" aria-label="New meal" placeholder="Add a meal" maxlength="20"><button>Add</button></form>
+<ul id="list"></ul>
+<script>
+const dishes = ['Tacos', 'Ramen', 'Pizza', 'Curry', 'Fried rice', 'Burgers', 'Pasta', 'Soup'];
+const dish = document.getElementById('dish');
+const draw = document.getElementById('draw');
+const list = document.getElementById('list');
+const input = document.getElementById('name');
+
+// Draw the list on the page
+function show() {
+  list.textContent = '';
+  dishes.forEach((name, i) => {
+    const li = document.createElement('li');
+    const del = document.createElement('button');
+    li.textContent = name;
+    del.textContent = 'Remove';
+    del.setAttribute('aria-label', 'Remove ' + name);
+    del.onclick = () => { dishes.splice(i, 1); show(); };
+    li.append(del);
+    list.append(li);
+  });
+}
+
+document.getElementById('add').onsubmit = e => {
+  e.preventDefault();
+  const name = input.value.trim();
+  if (name && !dishes.includes(name)) dishes.push(name);
+  input.value = '';
+  show();
+};
+
+// There is a bug here: it picks even when the list is empty
+draw.onclick = () => {
+  const i = Math.floor(Math.random() * dishes.length);
+  dish.textContent = dishes[i] + '';
+};
+
+show();
+</script>
+</body>
+</html>

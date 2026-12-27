@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>Vibe coding 新手課</title>
+<meta name="claude:search" content="給完全不懂電腦的人的 vibe coding 和 AI agent 入門課。讀者跟著 15 課做出「今天吃什麼」網頁小工具，點專有名詞看白話解釋，做小測驗，也能搜尋名詞表。紅白遮雨棚和點菜單的樣子，像小吃攤的菜單。右上角可以切換中文和英文。 Beginner course in Chinese and English, glossary, tutorial.">
+<meta name="description" content="從完全不懂電腦開始，用說的做出第一個網頁小工具。15 課加上白話名詞表，ChatGPT 和 Claude 的步驟都有。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:title" content="Vibe coding 新手課">
+<meta property="og:description" content="從完全不懂電腦開始，用說的做出第一個網頁小工具。15 課加上白話名詞表。">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=1.1.0">
+</head>
+<body>
+<a class="skip" href="#main" data-t="skip">跳到內容</a>
+<header>
+  <a class="brand" href="#home"><b data-t="brand">Vibe coding 新手課</b></a><span id="ver"></span><button type="button" id="lang">English</button>
+  <nav aria-label="主要選單"><a href="#home" data-t="n1">課程</a><a href="#terms" data-t="n2">名詞表</a><a href="#tool" data-t="n3">變成檔案</a><a href="#sources" data-t="n4">資料來源</a></nav>
+</header>
+<p id="newver" role="status" hidden><span data-t="new1">有新版本。</span><button type="button" id="renew" data-t="new2">更新</button></p>
+
+<main id="main" tabindex="-1">
+<section id="v-home">
+  <div class="hero"><div class="in">
+    <div class="say">
+      <h1 data-t="h1"><span>不會寫程式，</span><span>也能做出</span><span>自己的小工具</span></h1>
+      <p data-t="intro">這門課從「什麼是檔案」開始教。你會用說的，請 AI 做出一個真的能用的網頁，再學會讓 AI agent 幫你做更多事。</p>
+      <p><a class="btn yellow" id="start" href="#lesson-1">從第 1 課開始</a></p>
+      <p class="small" data-t="free">免費閱讀，不用註冊。學習進度只存在你自己的瀏覽器裡。</p>
+    </div>
+    <div class="stall">
+      <svg class="awning" viewBox="0 0 420 58" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M0 0h28v42a14 14 0 0 1-28 0zM56 0h28v42a14 14 0 0 1-28 0zM112 0h28v42a14 14 0 0 1-28 0zM168 0h28v42a14 14 0 0 1-28 0zM224 0h28v42a14 14 0 0 1-28 0zM280 0h28v42a14 14 0 0 1-28 0zM336 0h28v42a14 14 0 0 1-28 0zM392 0h28v42a14 14 0 0 1-28 0z"/><path fill="#ffd23f" d="M28 0h28v42a14 14 0 0 1-28 0zM84 0h28v42a14 14 0 0 1-28 0zM140 0h28v42a14 14 0 0 1-28 0zM196 0h28v42a14 14 0 0 1-28 0zM252 0h28v42a14 14 0 0 1-28 0zM308 0h28v42a14 14 0 0 1-28 0zM364 0h28v42a14 14 0 0 1-28 0z"/><path fill="#8f170e" opacity=".18" d="M0 0h420v9H0z"/></svg>
+      <div class="phone">
+        <iframe id="heroapp" src="examples/v1.html" title="今天吃什麼，可以實際操作的範例"></iframe>
+      </div>
+      <div class="vers" role="group" aria-label="看不同版本" id="vers"></div>
+      <p id="said" aria-live="polite"></p>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="in">
+    <h2 class="big" data-t="h2">15 課，做出一個能分享的作品</h2>
+    <p class="lead"><span data-t="order">每一課只教一件事，照順序做就好。學完一課，就在點菜單上打個勾。</span><span id="count"></span></p>
+    <div id="menu"></div>
+  </div></div>
+
+  <div class="band need"><div class="in cols">
+    <div data-t="need"><h2>開始前要準備什麼</h2>
+      <ul><li>一台電腦，Mac 或 Windows 都可以。手機適合閱讀，但第 2 課起要用電腦跟著做。</li><li>一個 ChatGPT 或 Claude 帳號，選一個就好。兩種的步驟都有寫，你可以只看自己用的那一種。</li><li>第 1 課到第 7 課用免費版。第 8 課起要用到 AI agent，費用寫在那一課。</li></ul></div>
+    <div data-t="words"><h2>看到不懂的詞</h2>
+      <p>課文裡<span class="fake">像這樣有底線的詞</span>都可以點開，看白話解釋。全部的詞也整理成一份<a href="#terms">名詞表</a>，中文和英文都查得到。</p>
+      <p>工具和價格常常會變。這裡的內容在 2026 年 12 月 27 日整理，每一項的查證日期寫在<a href="#sources">資料來源</a>。</p></div>
+  </div></div>
+</section>
+
+<section id="v-lesson" hidden></section>
+
+<section id="v-terms" hidden><div class="band"><div class="in">
+  <h1 class="big" data-t="g1">名詞表</h1>
+  <p class="lead" data-t="g2">不用一次背完。先認識標示「先學」的，其他的看到再回來查。</p>
+  <div class="quizcard" id="drill"></div>
+  <div class="find"><label for="q" data-t="g3">找一個詞</label><input id="q" type="search" placeholder="輸入中文或英文，例如 API" autocomplete="off"></div>
+  <div class="chips" id="cats" role="group" aria-label="分類"></div>
+  <p id="found" role="status"></p>
+  <div id="glossary"></div>
+</div></div></section>
+
+<section id="v-tool" hidden><div class="band"><div class="in narrow">
+  <h1 class="big" data-t="t1">把程式碼變成檔案</h1>
+  <p class="lead" data-t="t2">AI 只給你程式碼、沒有給檔案時，用這裡變成 index.html。內容只在你的瀏覽器裡處理，不會傳出去。</p>
+  <ol class="steps" data-t="t3"><li>在 AI 的回覆裡，按程式碼框角落的「複製」。</li><li>在下面的格子點一下，貼上。Mac 按 Command 加 V，Windows 按 Ctrl 加 V。</li><li>先按「試跑」看看，再按「下載 index.html」，然後拖進你的 dinner 資料夾。</li></ol>
+  <label for="codebox" data-t="t4">貼上程式碼</label>
+  <textarea id="codebox" rows="10" spellcheck="false" autocomplete="off" placeholder="&lt;!DOCTYPE html&gt; 開頭的那一大段"></textarea>
+  <p class="row"><button type="button" class="btn" id="dl" data-t="t5">下載 index.html</button><button type="button" class="btn line" id="run" data-t="t6">試跑</button><button type="button" class="btn line" id="clear" data-t="t7">清空</button></p>
+  <p id="toolmsg" role="status"></p>
+  <div id="trybox" hidden><h2 data-t="t6b">試跑</h2><p class="small" data-t="t8">這裡和你的電腦隔開，所以第 7 課的「記得清單」在這裡不會生效，下載後打開就會。</p><iframe id="tryframe" title="試跑結果" sandbox="allow-scripts allow-forms allow-modals"></iframe></div>
+</div></div></section>
+
+<section id="v-sources" hidden><div class="band"><div class="in">
+  <h1 class="big" data-t="s1">資料來源和查證日期</h1>
+  <p class="lead" data-t="s2">按鈕名稱、方案和規則都對照過下面的頁面。日期是我們看到的那一份內容的日期，之後可能已經改版。</p>
+  <div id="srclist"></div>
+  <h2 data-t="s3">關於這個網站</h2>
+  <p data-t="s4">課程由 AI 協助撰寫。範例作品「今天吃什麼」可以自由使用和修改。標題字型是 WDXL Lubrifont TC，採用 <a href="fonts/OFL.txt">SIL Open Font License</a>。這個網站和 OpenAI、Anthropic 或上面列出的公司沒有合作關係。</p>
+  <p><span data-t="s5">學習進度、你選的語言、AI 和電腦種類，只存在這個瀏覽器裡。</span> <button type="button" class="btn line" id="forget" data-t="s6">清除我的進度</button> <span id="forgot" role="status"></span></p>
+</div></div></section>
+</main>
+<noscript><p class="band">這個課程需要打開瀏覽器的 JavaScript 才能閱讀。 Please turn on JavaScript to read this course.</p></noscript>
+
+<footer><div class="in"><p data-t="brand2">Vibe coding 新手課</p><p data-t="foot"><a href="#terms">名詞表</a> <a href="#sources">資料來源和查證日期</a></p></div></footer>
+
+<dialog id="pop" aria-labelledby="pt"><div id="popin"></div></dialog>
+<script src="terms.js?v=1.1.0"></script>
+<script src="lessons.js?v=1.1.0"></script>
+<script src="lessons.en.js?v=1.1.0"></script>
+<script src="terms.en.js?v=1.1.0"></script>
+<script src="app.js?v=1.1.0"></script>
+</body>
+</html>
