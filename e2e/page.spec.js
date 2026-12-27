@@ -25,7 +25,7 @@ test('首頁：範例能用，也能換版本', async ({ page }) => {
 });
 
 for (const L of ['zh', 'en']) test('十五課都打得開、不會超出畫面：' + L, async ({ page }) => {
-  await page.addInitScript(l => localStorage.setItem('vibe101-lang', JSON.stringify(l)), L);
+  await page.addInitScript(l => { try { localStorage.setItem('vibe101-lang', JSON.stringify(l)); } catch {} }, L);
   for (let n = 1; n <= 15; n++) {
     await page.goto('./#lesson-' + n); await expect(page.locator('#v-lesson h1')).toBeVisible(); await fits(page);
     const wide = await page.evaluate(() => [...document.querySelectorAll('#v-lesson *')].filter(e => e.getBoundingClientRect().right > innerWidth + 1).map(e => e.className || e.tagName));
